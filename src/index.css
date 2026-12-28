@@ -59,6 +59,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -68,6 +69,7 @@ body {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 26px;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -209,16 +211,22 @@ ul {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .app-main {
   flex: 1;
+  width: 100%;
+  overflow-x: clip;
 }
 
 .container {
   max-width: 1200px;
+  width: 100%;
   margin-inline: auto;
-  padding-inline: 20px;
+  padding-inline: 16px;
 }
 
 @media (min-width: 768px) {
@@ -232,23 +240,46 @@ ul {
   position: sticky;
   top: 0;
   z-index: 30;
+  width: 100%;
   background-color: var(--surface);
   border-bottom: 1px solid rgba(219, 193, 187, 0.4);
 }
 
 .header-inner {
-  padding-block: var(--gutter-md);
+  padding-block: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--gutter-md);
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .header-inner {
+    padding-block: var(--gutter-md);
+    gap: var(--gutter-md);
+  }
 }
 
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: var(--gutter-sm);
+  gap: 6px;
+  min-width: 0;
   border-radius: var(--radius-sm);
+}
+
+.brand-link .text-title-lg {
+  font-size: clamp(17px, 4.8vw, 22px);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 768px) {
+  .brand-link {
+    gap: var(--gutter-sm);
+  }
 }
 
 .brand-link:focus-visible {
@@ -258,7 +289,13 @@ ul {
 
 .brand-icon {
   color: var(--primary);
-  font-size: 24px;
+  font-size: 20px;
+}
+
+@media (min-width: 768px) {
+  .brand-icon {
+    font-size: 24px;
+  }
 }
 
 .header-nav {
@@ -286,7 +323,14 @@ ul {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: var(--gutter-sm);
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .header-actions {
+    gap: var(--gutter-sm);
+  }
 }
 
 .mobile-menu-btn {
@@ -1163,11 +1207,11 @@ ul {
 
 /* Header quick trigger for stacked sheet on mobile */
 .header-sheet-trigger {
-  display: inline-flex;
+  display: none;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: var(--radius-full);
   border: 1px solid var(--outline-variant);
   background-color: var(--surface-lowest);
@@ -1176,12 +1220,18 @@ ul {
   transition: background-color var(--dur-state) var(--ease-state);
 }
 
+@media (min-width: 480px) and (max-width: 767px) {
+  .header-sheet-trigger {
+    display: inline-flex;
+  }
+}
+
 .header-sheet-trigger:hover {
   background-color: var(--surface-low);
 }
 
 .header-sheet-trigger .material-symbols-outlined {
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .mobile-only-btn {
@@ -1196,12 +1246,19 @@ ul {
 }
 
 .btn-sm-mobile {
-  padding: 8px var(--gutter-md);
+  padding: 7px 14px;
+}
+
+.btn-sm-mobile .text-label-lg {
+  font-size: 13px;
 }
 
 @media (min-width: 768px) {
   .btn-sm-mobile {
     padding: 10px var(--gutter-lg);
+  }
+  .btn-sm-mobile .text-label-lg {
+    font-size: 14px;
   }
 }
 
@@ -1236,6 +1293,7 @@ ul {
   .snap-section {
     scroll-snap-align: start;
     scroll-margin-top: 68px;
+    overflow-x: clip;
   }
 
   /* Convert grids into smooth horizontal scroll-snap decks on Android/mobile */
@@ -1245,10 +1303,11 @@ ul {
     overflow-x: auto;
     overflow-y: visible;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: 20px;
-    gap: 16px;
-    margin-inline: -20px;
-    padding-inline: 20px;
+    scroll-padding-inline: 16px;
+    gap: 14px;
+    width: calc(100% + 32px);
+    margin-inline: -16px;
+    padding-inline: 16px;
     padding-bottom: 12px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -1259,14 +1318,14 @@ ul {
   }
 
   .snap-slide {
-    flex: 0 0 85%;
-    min-width: 85%;
+    flex: 0 0 84%;
+    min-width: 84%;
     scroll-snap-align: center;
     scroll-snap-stop: always;
   }
 
   .packages-grid.snap-carousel {
-    padding-bottom: 52px;
+    padding-bottom: 16px;
   }
 
   .site-footer .footer-inner {
@@ -1281,6 +1340,9 @@ ul {
   right: 0;
   bottom: 0;
   z-index: 40;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   background-color: rgba(253, 249, 246, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -1321,8 +1383,8 @@ ul {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 30px;
+  width: 48px;
+  height: 28px;
   border-radius: var(--radius-full);
   transition:
     background-color var(--dur-state) var(--ease-state),
