@@ -50,7 +50,10 @@ export default function BottomNav({
               onClick={() => handlePress(item.id)}
             >
               <span className="bottom-nav-pill">
-                <span className="material-symbols-outlined" aria-hidden="true">
+                <span
+                  className={`material-symbols-outlined ${active ? 'bottom-nav-icon--filled' : ''}`}
+                  aria-hidden="true"
+                >
                   {item.icon}
                 </span>
               </span>

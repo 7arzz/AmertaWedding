@@ -45,15 +45,25 @@ export const PORTFOLIO_ITEMS = [
   },
 ]
 
+export const PACKAGE_FILTERS = [
+  { id: 'semua', label: 'Semua Paket' },
+  { id: 'full', label: 'Full Planning' },
+  { id: 'parsial', label: 'Parsial' },
+  { id: 'hari-h', label: 'Hari-H' },
+]
+
 export const SERVICE_PACKAGES = [
   {
     slug: 'perencanaan-penuh',
+    category: 'full',
     tabLabel: 'Purnama',
+    pillLabel: 'Paling Diminati',
     badge: 'Full Planning • Mulai 12 Bulan Sebelumnya',
     detailBadge: 'Amerta Purnama • Paket Utama',
     title: 'Amerta Purnama',
     priceShort: 'Mulai Rp 45.000.000',
     priceValue: 'Rp 45.000.000',
+    priceCompact: 'Rp 45jt',
     summaryHome:
       'Ideal untuk pasangan yang berdomisili di luar kota atau merencanakan pernikahan destinasi di Bali dan Yogyakarta.',
     summaryList:
@@ -112,12 +122,15 @@ export const SERVICE_PACKAGES = [
   },
   {
     slug: 'kurasi-parsial',
+    category: 'parsial',
     tabLabel: 'Laras',
+    pillLabel: 'Kurasi Parsial',
     badge: 'Partial Planning • Mulai 6 Bulan Sebelumnya',
     detailBadge: 'Amerta Laras • Kurasi Parsial',
     title: 'Amerta Laras',
     priceShort: 'Mulai Rp 28.000.000',
     priceValue: 'Rp 28.000.000',
+    priceCompact: 'Rp 28jt',
     summaryHome:
       'Untuk pasangan yang sudah mengamankan venue utama dan membutuhkan bantuan melengkapi vendor serta menyusun konsep teknis.',
     summaryList:
@@ -176,12 +189,15 @@ export const SERVICE_PACKAGES = [
   },
   {
     slug: 'koordinasi-hari-h',
+    category: 'hari-h',
     tabLabel: 'Kala',
+    pillLabel: 'Eksekusi Hari-H',
     badge: 'On-the-Day • Mulai H-45 Acara',
     detailBadge: 'Amerta Kala • Eksekusi Hari-H',
     title: 'Amerta Kala',
     priceShort: 'Mulai Rp 16.500.000',
     priceValue: 'Rp 16.500.000',
+    priceCompact: 'Rp 16,5jt',
     summaryHome:
       'Kami mengambil alih seluruh komunikasi vendor pada minggu-minggu akhir agar Anda dan keluarga dapat hadir sepenuhnya di hari perayaan.',
     summaryList:
